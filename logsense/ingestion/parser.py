@@ -11,8 +11,8 @@ Each format is tried in order; the first match wins.
 
 import json
 import re
-import uuid
 from collections.abc import Callable
+from uuid import uuid4
 from datetime import UTC, datetime
 from .models import LogEntry
 
@@ -119,7 +119,7 @@ def _try_json(line: str, source: str, now: datetime) -> LogEntry | None:
     corr_id = str(data.get("correlationId") or data.get("correlation_id") or "") or None
 
     return LogEntry(
-        id=str(uuid.uuid4()),
+        id=str(uuid4()),
         timestamp=ts,
         level=level,
         service=service,
@@ -143,7 +143,7 @@ def _try_spring_boot_default(line: str, source: str, now: datetime) -> LogEntry 
     message = m.group("message")
     trace_id, corr_id = _extract_trace_info(message)
     return LogEntry(
-        id=str(uuid.uuid4()),
+        id=str(uuid4()),
         timestamp=ts,
         level=_normalize_level(m.group("level")),
         service=service,
@@ -165,7 +165,7 @@ def _try_spring_boot_custom(line: str, source: str, now: datetime) -> LogEntry |
     trace_ctx = m.group("trace_ctx") or ""
     trace_id, corr_id = _extract_trace_info(f"{trace_ctx} {message}")
     return LogEntry(
-        id=str(uuid.uuid4()),
+        id=str(uuid4()),
         timestamp=ts,
         level=_normalize_level(m.group("level")),
         service=m.group("service").strip(),
@@ -184,7 +184,7 @@ def _try_nginx_error(line: str, source: str, now: datetime) -> LogEntry | None:
         return None
     ts = _parse_datetime(m.group("date"), m.group("time"))
     return LogEntry(
-        id=str(uuid.uuid4()),
+        id=str(uuid4()),
         timestamp=ts,
         level=_normalize_level(m.group("level")),
         service="nginx",
@@ -206,7 +206,7 @@ def _try_syslog(line: str, source: str, now: datetime) -> LogEntry | None:
     level_hint = _LEVEL_HINTS.search(message)
     level = _normalize_level(level_hint.group(1)) if level_hint else "INFO"
     return LogEntry(
-        id=str(uuid.uuid4()),
+        id=str(uuid4()),
         timestamp=ts,
         level=level,
         service=m.group("service"),
