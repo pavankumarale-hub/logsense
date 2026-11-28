@@ -1,7 +1,7 @@
 """Cluster engine: wraps Drain and maps groups to Cluster objects."""
 
-import uuid
 from datetime import UTC, datetime
+from uuid import uuid4
 
 from logsense.config import get_settings
 from logsense.ingestion.models import LogEntry, SEVERITY_ORDER
@@ -50,7 +50,7 @@ class ClusterEngine:
                 cluster.entry_ids.append(entry.id)
             else:
                 cluster = Cluster(
-                    id=str(uuid.uuid4()),
+                    id=str(uuid4()),
                     template=group.template,
                     template_tokens=group.template_tokens,
                     first_seen=entry.timestamp,

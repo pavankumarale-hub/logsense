@@ -6,8 +6,8 @@ in the prompts module; retry/error-handling lives here.
 """
 
 import json
-import uuid
 from datetime import UTC, datetime
+from uuid import uuid4
 
 import anthropic
 
@@ -96,7 +96,7 @@ class RCAGenerator:
                 raw_confidence = "low"
 
         return RCAResult(
-            id=str(uuid.uuid4()),
+            id=str(uuid4()),
             cluster_id=cluster_id,
             title=str(data.get("title", "Untitled Incident"))[:80],
             summary=str(data.get("summary", "")),

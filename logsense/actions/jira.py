@@ -8,8 +8,8 @@ Always dry-run in this implementation; a real Jira POST is left as an
 exercise (requires Atlassian OAuth or API token configuration).
 """
 
-import uuid
 from typing import Any
+from uuid import uuid4
 
 from logsense.rca.models import RCAResult
 from logsense.triage.models import Cluster
@@ -64,7 +64,7 @@ class JiraPayloadBuilder:
         }
 
         return IncidentDraft(
-            id=str(uuid.uuid4()),
+            id=str(uuid4()),
             rca_id=rca.id,
             platform="jira",
             payload=payload,

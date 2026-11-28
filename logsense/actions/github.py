@@ -8,8 +8,8 @@ This design is intentional for a public demo: nobody should accidentally
 spam a real GitHub tracker.
 """
 
-import uuid
 from typing import Any
+from uuid import uuid4
 
 import httpx
 
@@ -93,7 +93,7 @@ class GitHubIssueDrafter:
         external_url = self._create_issue(payload) if not self._dry_run else None
 
         return IncidentDraft(
-            id=str(uuid.uuid4()),
+            id=str(uuid4()),
             rca_id=rca.id,
             platform="github",
             payload=payload,
