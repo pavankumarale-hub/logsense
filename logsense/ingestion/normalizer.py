@@ -33,5 +33,4 @@ def _normalize_level(level: str) -> str:
 
 
 def _normalize_service(service: str) -> str:
-    s = service.strip().lower().replace("_", "-")
-    return s or "unknown"
+    return service.strip().lower().replace("_", "-") or "unknown"
