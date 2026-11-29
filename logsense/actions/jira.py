@@ -15,6 +15,7 @@ from logsense.rca.models import RCAResult
 from logsense.triage.models import Cluster
 from .models import IncidentDraft
 
+
 def _para(text: str) -> dict[str, Any]:
     return {"type": "paragraph", "content": [{"type": "text", "text": text}]}
 
