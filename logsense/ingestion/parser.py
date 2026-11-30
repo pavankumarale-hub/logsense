@@ -217,13 +217,13 @@ def _try_syslog(line: str, source: str, now: datetime) -> LogEntry | None:
     )
 
 
-_PARSERS: list[Callable[[str, str, datetime], LogEntry | None]] = [
+_PARSERS: tuple[Callable[[str, str, datetime], LogEntry | None], ...] = (
     _try_json,
     _try_spring_boot_default,
     _try_spring_boot_custom,
     _try_nginx_error,
     _try_syslog,
-]
+)
 
 
 def _is_stack_trace_continuation(line: str) -> bool:
