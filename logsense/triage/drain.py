@@ -33,7 +33,7 @@ if TYPE_CHECKING:
 # ---------------------------------------------------------------------------
 # Preprocessing regexes — applied left-to-right before tokenisation
 # ---------------------------------------------------------------------------
-_PREPROCESS_RULES: list[tuple[re.Pattern[str], str]] = [
+_PREPROCESS_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
     # IPv4 addresses
     (re.compile(r"\b\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?\b"), "<*>"),
     # UUIDs
@@ -47,7 +47,7 @@ _PREPROCESS_RULES: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"(?:/[\w.\-]+){2,}"), "<*>"),
     # Standalone numbers (line numbers, PIDs, counts, ports)
     (re.compile(r"\b\d+\b"), "<*>"),
-]
+)
 
 _WILDCARD = "<*>"
 
