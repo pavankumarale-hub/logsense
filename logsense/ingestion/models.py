@@ -30,10 +30,6 @@ class LogEntry:
     trace_id: str | None = None
     correlation_id: str | None = None
 
-    @property
-    def severity_rank(self) -> int:
-        return SEVERITY_ORDER.get(self.level, 1)
-
     def to_dict(self) -> dict[str, Any]:
         return {
             "id": self.id,
