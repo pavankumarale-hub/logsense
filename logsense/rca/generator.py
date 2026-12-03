@@ -59,8 +59,7 @@ class RCAGenerator:
             raise ValueError(
                 f"LLM returned a non-text content block: {first_block.type!r}"
             )
-        raw_text = first_block.text.strip()
-        return self._parse_response(raw_text, cluster.id)
+        return self._parse_response(first_block.text.strip(), cluster.id)
 
     def _parse_response(self, raw_text: str, cluster_id: str) -> RCAResult:
         # Strip accidental markdown fences the model may add.
