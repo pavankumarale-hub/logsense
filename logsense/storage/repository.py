@@ -157,10 +157,9 @@ class LogRepository:
                 max_severity=row["max_severity"],
                 affected_services=cluster.affected_services,
             )
-            risk_score = score_cluster(scoring_cluster, now)
             await conn.execute(
                 "UPDATE clusters SET risk_score = ? WHERE id = ?",
-                (risk_score, db_id),
+                (score_cluster(scoring_cluster, now), db_id),
             )
 
             if cluster.entry_ids:
