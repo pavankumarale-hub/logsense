@@ -34,8 +34,6 @@ class JiraPayloadBuilder:
         self._project_key = project_key
 
     def build(self, rca: RCAResult, cluster: Cluster) -> IncidentDraft:
-        priority = _PRIORITY_MAP.get(cluster.max_severity, "Medium")
-
         description_content = [
             _para(f"Summary: {rca.summary}"),
             _para(f"Root Cause Hypothesis: {rca.root_cause_hypothesis}"),
@@ -53,7 +51,7 @@ class JiraPayloadBuilder:
                 "project": {"key": self._project_key},
                 "summary": f"[LogSense] {rca.title}",
                 "issuetype": {"name": "Bug"},
-                "priority": {"name": priority},
+                "priority": {"name": _PRIORITY_MAP.get(cluster.max_severity, "Medium")},
                 "description": {
                     "type": "doc",
                     "version": 1,
