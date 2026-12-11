@@ -98,13 +98,11 @@ def rca(cluster_id: str):
             click.echo(f"Cluster {cluster_id} not found.", err=True)
             sys.exit(1)
 
-        samples = await repo.get_cluster_log_samples(cluster_id, limit=5)
-        log_samples = [s["message"] for s in samples]
-
         cluster = Cluster.from_row(cluster_row)
 
+        samples = await repo.get_cluster_log_samples(cluster_id, limit=5)
         generator = RCAGenerator()
-        result = generator.generate(cluster, log_samples)
+        result = generator.generate(cluster, [s["message"] for s in samples])
         await repo.insert_rca_result(result)
         click.echo(json.dumps(result.to_dict(), indent=2))
 
