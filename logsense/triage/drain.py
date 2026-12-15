@@ -163,9 +163,8 @@ class DrainParser:
                 best_group = group
 
         if best_group is not None and best_sim >= self._sim_threshold:
-            merged = _merge_templates(best_group.template_tokens, tokens)
             self._template_index.pop(best_group.template, None)
-            best_group.template_tokens = merged
+            best_group.template_tokens = _merge_templates(best_group.template_tokens, tokens)
             self._template_index[best_group.template] = best_group
             return best_group
 
