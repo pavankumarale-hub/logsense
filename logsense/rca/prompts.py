@@ -62,7 +62,6 @@ def build_user_prompt(
     severity: str,
     log_samples: list[str],
 ) -> str:
-    samples_text = "\n".join(f"  [{i}] {s}" for i, s in enumerate(log_samples[:5], start=1))
     return USER_TEMPLATE.format(
         template=template,
         count=count,
@@ -70,5 +69,5 @@ def build_user_prompt(
         last_seen=last_seen,
         services=", ".join(sorted(services)),
         severity=severity,
-        log_samples=samples_text,
+        log_samples="\n".join(f"  [{i}] {s}" for i, s in enumerate(log_samples[:5], start=1)),
     )
