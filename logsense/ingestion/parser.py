@@ -203,11 +203,10 @@ def _try_syslog(line: str, source: str, now: datetime) -> LogEntry | None:
     ts = _parse_datetime(date_str, m.group("time"))
     message = m.group("message")
     level_hint = _LEVEL_HINTS.search(message)
-    level = _normalize_level(level_hint.group(1)) if level_hint else "INFO"
     return LogEntry(
         id=str(uuid4()),
         timestamp=ts,
-        level=level,
+        level=_normalize_level(level_hint.group(1)) if level_hint else "INFO",
         service=m.group("service"),
         message=message,
         raw_line=line,
