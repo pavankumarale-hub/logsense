@@ -39,8 +39,7 @@ _DECAY_RATE = _LN2 / _HALF_LIFE_HOURS      # precomputed decay coefficient
 def score_cluster(cluster: Cluster, now: datetime) -> float:
     freq_score = min(math.log1p(cluster.count) / _LOG1P_FREQ_CAP, 1.0)
 
-    age_hours = max((now - cluster.last_seen).total_seconds() / 3600, 0.0)
-    recency_score = math.exp(-_DECAY_RATE * age_hours)
+    recency_score = math.exp(-_DECAY_RATE * max((now - cluster.last_seen).total_seconds() / 3600, 0.0))
 
     sev_score = _SEVERITY_SCORE.get(cluster.max_severity, 0.5)
 
