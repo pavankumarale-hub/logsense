@@ -72,11 +72,10 @@ def _seq_similarity(tokens_a: list[str], tokens_b: list[str]) -> float:
     """
     if len(tokens_a) != len(tokens_b) or not tokens_a:
         return 0.0
-    score = sum(
+    return sum(
         (1.0 if a == b and a != _WILDCARD else 0.5 if a == b else 0.0)
         for a, b in zip(tokens_a, tokens_b)
-    )
-    return score / len(tokens_a)
+    ) / len(tokens_a)
 
 
 def _merge_templates(a: list[str], b: list[str]) -> list[str]:
