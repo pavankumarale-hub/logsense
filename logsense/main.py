@@ -101,8 +101,7 @@ def rca(cluster_id: str):
         cluster = Cluster.from_row(cluster_row)
 
         samples = await repo.get_cluster_log_samples(cluster_id, limit=5)
-        generator = RCAGenerator()
-        result = generator.generate(cluster, [s["message"] for s in samples])
+        result = RCAGenerator().generate(cluster, [s["message"] for s in samples])
         await repo.insert_rca_result(result)
         click.echo(json.dumps(result.to_dict(), indent=2))
 

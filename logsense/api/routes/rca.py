@@ -34,8 +34,7 @@ async def generate_rca(cluster_id: str, force: bool = Query(default=False)):
     cluster = Cluster.from_row(cluster_row)
 
     samples = await repo.get_cluster_log_samples(cluster_id, limit=5)
-    generator = RCAGenerator()
-    rca = generator.generate(cluster, [s["message"] for s in samples])
+    rca = RCAGenerator().generate(cluster, [s["message"] for s in samples])
     await repo.insert_rca_result(rca)
 
     return {"source": "generated", "rca": rca.to_dict()}
