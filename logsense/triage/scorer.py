@@ -29,11 +29,9 @@ _SEVERITY_SCORE: dict[str, float] = {
     "CRITICAL": 1.0,
 }
 
-_FREQ_CAP = 1000.0       # log(1000) → frequency_score = 1.0
-_HALF_LIFE_HOURS = 1.0   # recency half-life
-_LN2 = math.log(2)      # ln(2) for exponential half-life decay
-_LOG1P_FREQ_CAP = math.log1p(_FREQ_CAP)    # precomputed denominator
-_DECAY_RATE = _LN2 / _HALF_LIFE_HOURS      # precomputed decay coefficient
+_FREQ_CAP = 1000.0                           # log(1000) → frequency_score = 1.0
+_LOG1P_FREQ_CAP = math.log1p(_FREQ_CAP)     # precomputed denominator
+_DECAY_RATE = math.log(2) / 1.0             # ln(2) / half-life (1 hour)
 
 
 def score_cluster(cluster: Cluster, now: datetime) -> float:
