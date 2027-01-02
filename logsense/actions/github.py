@@ -106,9 +106,8 @@ class GitHubIssueDrafter:
             raise ValueError(
                 "GITHUB_TOKEN and GITHUB_REPO must be set to create real issues"
             )
-        url = f"{_GITHUB_API_BASE}/repos/{self._repo}/issues"
         resp = httpx.post(
-            url,
+            f"{_GITHUB_API_BASE}/repos/{self._repo}/issues",
             headers=self._headers,
             json=payload,
             timeout=30.0,
